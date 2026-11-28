@@ -187,3 +187,12 @@ export type EstadoAsistencia = 'presente' | 'ausente' | 'justificada'
 /** Estados de VersionAntigua (asistencia.html): Presente / Ausente / Justificada */
 export const ETIQUETA_ESTADO_ASISTENCIA: Record<EstadoAsistencia, string> = { presente: 'Presente', ausente: 'Ausente', justificada: 'Justificada' }
 export const TONO_ESTADO_ASISTENCIA: Record<EstadoAsistencia, Tono> = { presente: 'exito', ausente: 'critico', justificada: 'informacion' }
+
+// ---------------------------------------------------------------------
+// Justificaciones (RF10–RF12) — Etapa 6c
+// ---------------------------------------------------------------------
+export type EstadoJustificacion = 'pendiente' | 'aprobada' | 'rechazada'
+
+/** Estados de VersionAntigua (justificaciones.html): Pendiente / Aprobada / Rechazada */
+export const ETIQUETA_ESTADO_JUSTIFICACION: Record<EstadoJustificacion, string> = { pendiente: 'Pendiente', aprobada: 'Aprobada', rechazada: 'Rechazada' }
+export const TONO_ESTADO_JUSTIFICACION: Record<EstadoJustificacion, Tono> = { pendiente: 'advertencia', aprobada: 'exito', rechazada: 'critico' }
