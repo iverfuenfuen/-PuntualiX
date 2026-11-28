@@ -42,6 +42,7 @@ const PANTALLAS: Record<string, RouteObject['lazy']> = {
   '/instructor/asistencia': async () => ({ Component: (await import('@/pages/instructor/asistencia/PaginaAsistencia')).PaginaAsistencia }),
   '/instructor/justificaciones': async () => ({ Component: (await import('@/pages/instructor/justificaciones/PaginaJustificaciones')).PaginaJustificaciones }),
   '/instructor/alertas': async () => ({ Component: (await import('@/pages/instructor/alertas/PaginaAlertas')).PaginaAlertas }),
+  '/instructor': async () => ({ Component: (await import('@/pages/instructor/dashboard/PaginaDashboard')).PaginaDashboard }),
 }
 
 /** Pantallas que no aparecen en el menú (detalles, formularios). La ruta es relativa a la del rol. */

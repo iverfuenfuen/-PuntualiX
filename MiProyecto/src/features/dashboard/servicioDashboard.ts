@@ -1,6 +1,6 @@
 import { supabase } from '@/lib/supabase'
 import { traducirErrorBD, type Resultado } from '@/lib/resultado'
-import { listarAlertasFicha, type AlertaFicha } from '@/features/alertas/servicioAlertas'
+import { listarAlertasAprendiz, listarAlertasFicha, type AlertaAprendiz, type AlertaFicha } from '@/features/alertas/servicioAlertas'
 import { eventosRecientes, type EventoBitacora } from '@/features/bitacora/servicioBitacora'
 import { listarFichas, type FichaResumen } from '@/features/fichas/servicioFichas'
 
@@ -103,4 +103,44 @@ export async function obtenerDatosPeriodo(desde: string, hasta: string): Promise
   }
 
   return { ok: true, datos: { sesiones, asistencias } }
+}
+
+// ---------------------------------------------------------------------
+// Dashboard del instructor (VersionAntigua: Instructor/dashboard.html). RLS limita todo a sus fichas.
+// ---------------------------------------------------------------------
+
+export interface ResumenInstructor {
+  fichas: FichaResumen[]
+  /** Aprendices en alerta (una fila por aprendiz y ficha con su prioridad más alta) */
+  alertasAprendiz: AlertaAprendiz[]
+  justificacionesPendientes: number
+  actividad: EventoBitacora[]
+  totales: Record<EstadoAsistencia, number>
+}
+
+export async function obtenerResumenInstructor(): Promise<Resultado<ResumenInstructor>> {
+  const [fichas, alertas, actividad, pendientes, presentes, justificadas, ausentes] = await Promise.all([
+    listarFichas(),
+    listarAlertasAprendiz(),
+    eventosRecientes(3),
+    supabase.from('justificaciones').select('id', { count: 'exact', head: true }).eq('estado', 'pendiente'),
+    contarAsistencias('presente'),
+    contarAsistencias('justificada'),
+    contarAsistencias('ausente'),
+  ])
+  if (!fichas.ok) return fichas
+  if (!alertas.ok) return alertas
+  if (!actividad.ok) return actividad
+  const error = pendientes.error ?? presentes.error ?? justificadas.error ?? ausentes.error
+  if (error) return { ok: false, mensaje: traducirErrorBD(error) }
+  return {
+    ok: true,
+    datos: {
+      fichas: fichas.datos,
+      alertasAprendiz: alertas.datos,
+      justificacionesPendientes: pendientes.count ?? 0,
+      actividad: actividad.datos,
+      totales: { presente: presentes.count ?? 0, justificada: justificadas.count ?? 0, ausente: ausentes.count ?? 0 },
+    },
+  }
 }

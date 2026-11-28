@@ -92,6 +92,10 @@ Arranca la app con `npm run dev` y abre http://localhost:5173.
     - rechaza otra: debe pedir el comentario;
     - revisa el historial de estados en el modal;
     - en el historial del aprendiz, la inasistencia aprobada debe aparecer como "Justificada".
+  - [ ] **Dashboard (paso 6d):** entra con Carlos.
+    - El inicio debe mostrar sus fichas, aprendices, asistencia promedio y riesgos.
+    - Las alertas recientes deben incluir la de "Justificación pendiente".
+    - Prueba el selector de mes.
   - [ ] **Alertas (paso 6c):** campana o menú de usuario → **Aprendices en alerta**:
     - filtra por ficha y por estado (Crítico / Moderado / Bajo);
     - abre el detalle de un aprendiz y usa "Ver historial";

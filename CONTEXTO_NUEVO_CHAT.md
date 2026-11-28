@@ -248,7 +248,11 @@ front-end**. El usuario lo va a **consultar con su instructor** antes de seguir.
     `listarAlertasAprendiz` en `servicioAlertas`.
   - Script demo `supabase/datos_demo_justificaciones.sql`.
 - La carpeta del proyecto ahora es `MiProyecto/`.
-- **Sigue el 6d:** el dashboard del instructor.
+- **6d hecho** (2026-11-28): `/instructor`, una copia del dashboard del admin con los datos del rol.
+  - Indicadores: fichas, aprendices, asistencia, riesgo moderado y riesgo crítico.
+  - Alertas recientes de los aprendices y de las justificaciones pendientes.
+  - Las piezas comunes están en `features/dashboard/PiezasDashboard.tsx`.
+- **Sigue el 6e:** Reportes, Descargas y Bitácora del instructor (sección 8).
 
 ## 7. Plan aprobado del paso 6b (ya hecho): Registro de asistencia (`/instructor/asistencia`)
 El usuario aprobó el plan; falta ajustarlo según la sección 6.
