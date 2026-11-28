@@ -153,3 +153,67 @@ export async function guardarUmbrales(cambios: CambioUmbral[], usuarioId: string
   }
   return { ok: true, datos: undefined }
 }
+
+// ---------------------------------------------------------------------
+// HU12.1 / HU09.1 / HU09.2 — Aprendices en alerta (instructor). VersionAntigua: Instructor/alertas/alertasLimite.html
+// ---------------------------------------------------------------------
+
+export interface AlertaAprendiz {
+  /** Alerta abierta de mayor prioridad del aprendiz en la ficha */
+  id: number
+  prioridad: PrioridadAlerta
+  creadaEn: string
+  aprendiz: { id: string; nombres: string; apellidos: string }
+  ficha: { id: number; numero: string; programa: string }
+  /** Datos actuales de v_asistencia_aprendiz */
+  porcentajeInasistencia: number | null
+  sesionesTotales: number
+  inasistencias: number
+}
+
+const PESO: Record<PrioridadAlerta, number> = { baja: 0, media: 1, alta: 2 }
+
+/** Alertas individuales abiertas de los aprendices de las fichas del instructor (RLS), una fila por aprendiz y ficha */
+export async function listarAlertasAprendiz(): Promise<Resultado<AlertaAprendiz[]>> {
+  const [alertas, fichas, asistencia] = await Promise.all([
+    supabase
+      .from('alertas')
+      .select('id, prioridad, created_at, ficha_id, aprendiz_id, perfiles!alertas_aprendiz_id_fkey(nombres, apellidos)')
+      .eq('tipo', 'inasistencia_aprendiz')
+      .in('estado', ACTIVAS)
+      .order('created_at', { ascending: false })
+      .limit(1000),
+    supabase.from('v_fichas_resumen').select('id, numero, programa'),
+    supabase.from('v_asistencia_aprendiz').select('aprendiz_id, ficha_id, total_registros, ausencias, porcentaje_inasistencia'),
+  ])
+  const error = alertas.error ?? fichas.error ?? asistencia.error
+  if (error) return { ok: false, mensaje: traducirErrorBD(error) }
+
+  type Fila = { id: number; prioridad: PrioridadAlerta; created_at: string; ficha_id: number; aprendiz_id: string; perfiles: { nombres: string; apellidos: string } | null }
+  type FilaAsistencia = { aprendiz_id: string; ficha_id: number; total_registros: number; ausencias: number; porcentaje_inasistencia: number | string | null }
+  const fichasPorId = new Map((fichas.data as Array<{ id: number; numero: string; programa: string }>).map((f) => [f.id, f]))
+  const datosAsistencia = new Map((asistencia.data as FilaAsistencia[]).map((a) => [`${a.aprendiz_id}|${a.ficha_id}`, a]))
+
+  const porAprendiz = new Map<string, AlertaAprendiz>()
+  for (const a of alertas.data as unknown as Fila[]) {
+    const clave = `${a.aprendiz_id}|${a.ficha_id}`
+    const previa = porAprendiz.get(clave)
+    if (previa && PESO[previa.prioridad] >= PESO[a.prioridad]) continue
+    const f = fichasPorId.get(a.ficha_id)
+    const v = datosAsistencia.get(clave)
+    porAprendiz.set(clave, {
+      id: a.id,
+      prioridad: a.prioridad,
+      creadaEn: a.created_at,
+      aprendiz: { id: a.aprendiz_id, nombres: a.perfiles?.nombres ?? '', apellidos: a.perfiles?.apellidos ?? '' },
+      ficha: { id: a.ficha_id, numero: f?.numero ?? String(a.ficha_id), programa: f?.programa ?? '' },
+      porcentajeInasistencia: v?.porcentaje_inasistencia == null ? null : Number(v.porcentaje_inasistencia),
+      sesionesTotales: Number(v?.total_registros ?? 0),
+      inasistencias: Number(v?.ausencias ?? 0),
+    })
+  }
+  return {
+    ok: true,
+    datos: [...porAprendiz.values()].sort((x, y) => PESO[y.prioridad] - PESO[x.prioridad] || (y.porcentajeInasistencia ?? 0) - (x.porcentajeInasistencia ?? 0)),
+  }
+}

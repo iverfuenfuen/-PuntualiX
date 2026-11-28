@@ -81,6 +81,21 @@ Arranca la app con `npm run dev` y abre http://localhost:5173.
     4. Comprueba que el cambio aparece en el historial del aprendiz (Fichas → la ficha → Aprendices → Historial) y en
        la Bitácora.
     5. Prueba también que no deja elegir una fecha futura.
+  - [ ] **Justificaciones (paso 6c).** Antes, en Supabase:
+    1. **SQL Editor:** pega `MiProyecto/supabase/datos_demo_justificaciones.sql` y pulsa **Run**. Crea 12
+       justificaciones en las fichas 2901102, 2901101 y 2901203.
+    2. **Storage → justificaciones:** crea la carpeta `demo` y sube cualquier PDF con el nombre `soporte-demo.pdf`, para
+       que el botón "PDF" abra algo.
+    Luego, con Carlos, entra al menú **Justificaciones**:
+    - abre el PDF de una justificación;
+    - aprueba una pendiente;
+    - rechaza otra: debe pedir el comentario;
+    - revisa el historial de estados en el modal;
+    - en el historial del aprendiz, la inasistencia aprobada debe aparecer como "Justificada".
+  - [ ] **Alertas (paso 6c):** campana o menú de usuario → **Aprendices en alerta**:
+    - filtra por ficha y por estado (Crítico / Moderado / Bajo);
+    - abre el detalle de un aprendiz y usa "Ver historial";
+    - cambia a la pestaña **Alertas de ficha** y abre un detalle.
   - [ ] Registrar aprendiz con un correo real tuyo, en una ficha activa.
     - [x] Llega la invitación (probado en Vercel el 2026-11-24).
     - [ ] Abrir el enlace, crear la contraseña, entrar como el aprendiz y ver que aparece matriculado en la ficha.

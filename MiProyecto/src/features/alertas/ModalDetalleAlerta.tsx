@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { useSesion } from '@/app/sesionContexto'
 import { Button, Modal } from '@/components/ui'
 import { porcentaje } from '@/lib/utilidades'
-import { ETIQUETA_PRIORIDAD, ETIQUETA_TIPO_ALERTA } from '@/types/dominio'
+import { ETIQUETA_PRIORIDAD, ETIQUETA_TIPO_ALERTA, RUTA_INICIO_ROL } from '@/types/dominio'
 import { fechaHora } from './presentacion'
 import type { AlertaFicha, UmbralConfigurado } from './servicioAlertas'
 
@@ -18,13 +19,14 @@ interface Props {
  * Solo lectura, como en la versión original.
  */
 export function ModalDetalleAlerta({ alerta, umbrales, onCerrar }: Props) {
+  const { usuario } = useSesion()
   const limite = umbrales.find((u) => u.prioridad === alerta.prioridad)
   const esInasistencia = alerta.tipo === 'riesgo_ficha'
 
   const datos: Array<[string, ReactNode]> = [
     [
       'Ficha',
-      <Link key="f" to={`/admin/fichas/${alerta.ficha.id}`} className="font-semibold text-primario hover:underline">
+      <Link key="f" to={`${usuario ? RUTA_INICIO_ROL[usuario.rol] : '/admin'}/fichas/${alerta.ficha.id}`} className="font-semibold text-primario hover:underline">
         Ficha {alerta.ficha.numero}
         {alerta.ficha.programa && ` — ${alerta.ficha.programa}`}
       </Link>,

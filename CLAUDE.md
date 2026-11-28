@@ -33,7 +33,9 @@ Frontend final en React + Supabase que combine:
   en `MiProyecto/`. La carpeta `back-end/`, la optimización de velocidad (RPC y RLS) y el arreglo del filtro de la Edge
   Function se hacen **al final**, en una fase de optimización y seguridad. El plan está en CONTEXTO_NUEVO_CHAT.md,
   sección 6.
-- 6b (Registro de asistencia, `/instructor/asistencia`) hecho. Sigue el 6c (Justificaciones y Aprendices en alerta).
+- 6b (Registro de asistencia, `/instructor/asistencia`) y 6c (`/instructor/justificaciones` con revisión e historial;
+  `/instructor/alertas` con las pestañas Aprendices en alerta y Alertas de ficha) hechos. Sigue el 6d (dashboard del
+  instructor, de `VersionAntigua/HTML/Instructor/dashboard.html`).
 - **Decisión del usuario (2026-11-27):** la carpeta del proyecto activo se llama **`MiProyecto/`** (antes `front-end/`).
   Todo el código, los comandos (`cd MiProyecto`) y la publicación (`--prefix=MiProyecto`) usan ese nombre.
 - Decisiones de la Etapa 5: sin librerías (PDF = hoja imprimible, Excel = CSV), corte semestral, solo totales por
@@ -145,7 +147,7 @@ Comandos (dentro de `MiProyecto/`): `npm run dev` · `build` · `lint` · `test:
 | 3 | Instructores (`/admin/instructores`, `/admin/instructores/:id`) y Usuarios (`/admin/usuarios`) + Edge Function `invitar-usuario` | ✅ función desplegada (2026-11-23) e invitación probada de punta a punta |
 | 4 | Dashboard (`/admin`), alertas con umbrales (`/admin/alertas`, `/admin/alertas/umbrales`), bitácora (`/admin/bitacora`) | ✅ código · ⏳ prueba manual del usuario |
 | 5 | Estadísticas (`/admin/estadisticas`), reportes (`/admin/reportes`, `/admin/reportes/:id`) e historial por ficha/instructor | ✅ código · ⏳ prueba manual del usuario |
-| 6 | Módulo Instructor (11 pantallas) | 🔄 6.0, 6a y 6b ✅ · 6c–6f ⏳ · back-end y optimización al final |
+| 6 | Módulo Instructor (11 pantallas) | 🔄 6.0, 6a, 6b y 6c ✅ · 6d–6f ⏳ · back-end y optimización al final |
 | 7 | Módulo Aprendiz (4 pantallas) | ⏳ |
 | 8 | Página pública (RF01), accesibilidad, responsive, despliegue | ⏳ |
 

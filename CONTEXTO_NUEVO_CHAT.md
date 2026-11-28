@@ -240,7 +240,17 @@ front-end**. El usuario lo va a **consultar con su instructor** antes de seguir.
 - No hay inyección SQL clásica (PostgREST parametriza) ni XSS (React escapa). La búsqueda de la bitácora ya limpia los
   caracteres especiales con `limpiarBusqueda`.
 
-## 7. Plan aprobado del paso 6b: Registro de asistencia (`/instructor/asistencia`)
+## 6.2 Avance posterior (2026-11-28)
+- **6b hecho** (`/instructor/asistencia`), con servicios en `features/asistencia`.
+- **6c hecho:**
+  - `/instructor/justificaciones`, con `features/justificaciones` y `ModalRevisarJustificacion`.
+  - `/instructor/alertas`, con las pestañas Aprendices en alerta y Alertas de ficha, y la función nueva
+    `listarAlertasAprendiz` en `servicioAlertas`.
+  - Script demo `supabase/datos_demo_justificaciones.sql`.
+- La carpeta del proyecto ahora es `MiProyecto/`.
+- **Sigue el 6d:** el dashboard del instructor.
+
+## 7. Plan aprobado del paso 6b (ya hecho): Registro de asistencia (`/instructor/asistencia`)
 El usuario aprobó el plan; falta ajustarlo según la sección 6.
 
 - **Fuentes**
